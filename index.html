@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Calendario UPSE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+    <div class="card login-card">
+        <img src="logo.jpg" alt="Logo UPSE" class="login-logo">
+        
+        <h2 style="color: var(--text-main); margin-bottom: 25px; font-size: 1.6rem;">Iniciar Sesión</h2>
+        <form id="loginForm">
+            <div class="form-group" style="text-align: left; margin-bottom: 20px;">
+                <label>Usuario</label>
+                <input type="text" id="loginUser" class="elegant-input" required>
+            </div>
+            <div class="form-group" style="text-align: left; margin-bottom: 20px;">
+                <label>Contraseña</label>
+                <input type="password" id="loginPass" class="elegant-input" required>
+            </div>
+            <p id="errorMsg" style="color: var(--danger-color); font-size: 0.85rem; display: none; margin-bottom: 10px;">Credenciales incorrectas.</p>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 5px;">Ingresar al Calendario</button>
+        </form>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer" style="width: 100%; position: absolute; bottom: 20px;">
+        <p>Creado por: <span>Michael Josué Gorotiza Orrala</span> | Calendario V1.0.0</p>
+        <p>📧 michael.gorotiza2007@gmail.com | 📱 0939502610</p>
+    </footer>
+
+    <script type="module">
+        import { login } from './js/auth.js';
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value;
+            const pass = document.getElementById('loginPass').value;
+            if(!login(user, pass)) {
+                document.getElementById('errorMsg').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

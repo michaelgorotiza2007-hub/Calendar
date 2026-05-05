@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal Estudiante - UPSE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="card">
+            <!-- CABECERA INSTITUCIONAL -->
+            <div class="header-top">
+                <div class="brand-header">
+                    <img src="logo.jpg" alt="Logo UPSE" class="header-logo">
+                    <div class="brand-titles">
+                        <h1>UNIVERSIDAD ESTATAL PENÍNSULA DE SANTA ELENA</h1>
+                        <h2>SOFTWARE</h2>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="btnThemeToggle" class="btn-outline">🌙 Oscuro</button>
+                    <button id="btnLogout" class="btn-outline">Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="btnPrev" class="btn-outline">Anterior</button>
+                <select id="viewSelect" class="elegant-input">
+                    <option value="month">Mensual</option>
+                    <option value="week">Semanal</option>
+                    <option value="day">Diario</option>
+                </select>
+                <button id="btnNext" class="btn-outline">Siguiente</button>
+                <button id="btnOpenTasks" class="btn-outline" style="border-color: var(--primary-color); color: var(--primary-color);">📝 Ver Tareas</button>
+            </div>
+            <h2 id="monthYearDisplay" class="month-year-title"></h2>
+        </header>
+
+        <main id="calendarContainer" class="calendar-grid card"></main>
+
+        <footer class="site-footer card">
+            <p>Creado por: <span>Michael Josué Gorotiza Orrala</span> | Calendario V1.0.0</p>
+            <p>📧 michael.gorotiza2007@gmail.com | 📱 0939502610</p>
+        </footer>
+    </div>
+
+    <!-- Modales -->
+    <div id="dayEventsModal" class="modal hidden">
+        <div class="modal-content card">
+            <h3 id="dayModalTitle" style="color: var(--primary-color);">Actividades del día</h3>
+            <div id="dayEventsList" class="events-list"></div>
+            <div class="modal-actions"><button type="button" id="btnCloseDayModal" class="btn-outline">Cerrar</button></div>
+        </div>
+    </div>
+
+    <div id="tasksModal" class="modal hidden">
+        <div class="modal-content card">
+            <h3 style="color: var(--primary-color);">📝 Tareas Asignadas</h3>
+            <div id="tasksList" class="events-list"></div>
+            <div class="modal-actions"><button type="button" id="btnCloseTasks" class="btn-outline">Cerrar</button></div>
+        </div>
+    </div>
+
+    <script type="module" src="js/client.js"></script>
+</body>
+</html>
